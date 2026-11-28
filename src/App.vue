@@ -147,6 +147,7 @@ const projects = ref([
 ])
 
 const projectsBand = ref(null)
+const wirtschaftBand = ref(null)
 const ehrenamtBand = ref(null)
 
 function onWheel(e) {
@@ -159,11 +160,13 @@ function onWheel(e) {
 
 onMounted(() => {
   if (projectsBand.value) projectsBand.value.addEventListener('wheel', onWheel, { passive: false })
+  if (wirtschaftBand.value) wirtschaftBand.value.addEventListener('wheel', onWheel, { passive: false })
   if (ehrenamtBand.value) ehrenamtBand.value.addEventListener('wheel', onWheel, { passive: false })
 })
 
 onUnmounted(() => {
   if (projectsBand.value) projectsBand.value.removeEventListener('wheel', onWheel)
+  if (wirtschaftBand.value) wirtschaftBand.value.removeEventListener('wheel', onWheel)
   if (ehrenamtBand.value) ehrenamtBand.value.removeEventListener('wheel', onWheel)
 })
 
@@ -419,14 +422,16 @@ const volunteering = [
           <h2>Berufserfahrung</h2>
         </article>
 
-        <article v-for="w in workExperience" :key="w.period" class="info-card">
-          <h3 class="work-role">{{ w.role }}</h3>
-          <p class="work-company"> > {{ w.company }}</p>
-          <p>{{ w.period }}</p>
-          <p>{{ w.desc }}</p>
-          <p v-if="w.role === 'Thesis'"><a href="#bachelorarbeit">Zur Bachelorarbeit</a></p>
-          <p v-else><a :href="w.site" target="_blank" rel="noopener">{{ w.site }}</a></p>
-        </article>
+        <div ref="wirtschaftBand" class="wirtschaft-track" aria-label="Berufserfahrung">
+          <article v-for="w in workExperience" :key="w.period" class="info-card wirtschaft-card">
+            <h3 class="work-role">{{ w.role }}</h3>
+            <p class="work-company"> > {{ w.company }}</p>
+            <p>{{ w.period }}</p>
+            <p>{{ w.desc }}</p>
+            <p v-if="w.role === 'Thesis'"><a href="#bachelorarbeit">Zur Bachelorarbeit</a></p>
+            <p v-else><a :href="w.site" target="_blank" rel="noopener">{{ w.site }}</a></p>
+          </article>
+        </div>
       </section>
 
       <section id="ehrenamt" class="section-grid" style="margin-top:18px">
